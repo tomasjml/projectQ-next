@@ -1,0 +1,1 @@
+# Billing feature surface. Keep payment provider logic behind src/server/billing.

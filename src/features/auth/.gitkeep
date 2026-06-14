@@ -1,0 +1,1 @@
+# Auth feature: UI + thin Server Actions. Real session/DB logic lives in src/server.
