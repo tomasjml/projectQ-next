@@ -53,6 +53,37 @@ pnpm dev                    # http://localhost:3000
 | `pnpm docker:dev` | Build + run the full stack in Docker |
 | `pnpm docker:prod` | Run the production compose stack |
 
+## Docker
+
+How Docker is used here:
+
+- **`Dockerfile`** — multi-stage (`base` → `deps` → `dev` / `builder` → `runner`).
+  The `runner` stage ships the Next.js **standalone** output and runs as a
+  non-root user. No secrets or host `node_modules` are baked in.
+- **`docker-compose.yml`** — local infrastructure: **Postgres**, **Redis**, and
+  **Mailpit** (mail catcher), plus an optional app-in-Docker `dev` service.
+- **`docker-compose.prod.yml`** — staging / VPS / production-like self-hosting
+  (the `runner` image + Postgres). Reads `.env.production`.
+
+Recommended flow: run the app natively with `pnpm dev` and use Docker only for
+infrastructure. Run migrations as a separate step — never on container startup.
+
+```bash
+# Infrastructure only (recommended for native dev)
+docker compose up -d db redis mailpit     # Postgres :5432 · Redis :6379 · Mailpit UI :8025
+docker compose down                       # stop · add -v to wipe volumes
+
+# Whole app in Docker
+pnpm docker:dev      # docker compose up --build (app + infra)
+pnpm docker:down     # docker compose down
+pnpm docker:clean    # docker compose down -v (drops volumes/data)
+
+# Production-like
+pnpm docker:prod     # docker compose -f docker-compose.prod.yml up --build -d
+```
+
+More detail in [`docs/setup/03-docker.md`](docs/setup/03-docker.md).
+
 ## Documentation
 
 Everything else lives in [`docs/`](docs/README.md): setup guides, architecture,
