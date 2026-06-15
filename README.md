@@ -7,7 +7,7 @@ clean boundaries, no vendor lock-in maze.
 
 - **Next.js 16** (App Router, Turbopack, React Compiler) + **React 19**
 - **TypeScript** strict mode
-- **Pure CSS** — CSS Modules + design tokens; shadcn/ui-derived primitives (Radix, Lucide), no Tailwind
+- **CSS Modules** + design tokens; shadcn/ui-derived primitives (Radix, Lucide)
 - **PostgreSQL** + **Drizzle ORM** (Prisma documented as an alternative)
 - **Auth.js** (`next-auth@beta`) — Clerk / Supabase / Auth0 / Better Auth documented
 - **Zod** + `@t3-oss/env-nextjs` for validated, typed environment variables

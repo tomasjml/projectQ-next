@@ -34,11 +34,11 @@ Authenticate and authorize inside every mutation.
 
 ## Styling
 
-Use pure CSS — CSS Modules (`*.module.css`) co-located with each component, plus the global design tokens in `src/styles/globals.css`. No Tailwind.
+Use CSS Modules (`*.module.css`) co-located with each component, plus the global design tokens in `src/styles/globals.css`.
 
 shadcn/ui-derived primitives live one-per-folder in `src/components/ui/<name>/` (component, `*.module.css`, stories, `index.ts` barrel), styled with CSS Modules and the `--color-*` / `--radius-*` tokens.
 
-Style via CSS Modules; avoid inline styles except trivial one-offs. Do not reintroduce a utility-class framework unless documented.
+Style via CSS Modules; avoid inline styles except trivial one-offs.
 
 ## Testing
 

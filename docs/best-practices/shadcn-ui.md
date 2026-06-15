@@ -21,9 +21,8 @@ repo), built on Radix UI. Config lives in `components.json`.
 - Keep each primitive in its own folder, `src/components/ui/<name>/`
   (component, `*.module.css`, stories, `index.ts` barrel). Import via the folder,
   e.g. `@/components/ui/button`.
-- This project styles with **pure CSS Modules**, not Tailwind — the `shadcn` CLI
-  is not used (it emits Tailwind). Port new primitives by hand: copy the Radix
-  structure, then style with a CSS Module using the design tokens.
+- This project styles with **CSS Modules**. Port new primitives by hand: copy the
+  Radix structure, then style with a CSS Module using the design tokens.
 - Customize components intentionally; prefer composition over heavy wrappers.
 
 ## Do not

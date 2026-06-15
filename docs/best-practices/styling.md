@@ -2,8 +2,8 @@
 
 ## Purpose
 
-Styling is **pure CSS** — CSS Modules co-located with components, built on global
-design tokens. No Tailwind or other utility-class framework.
+Styling is **CSS Modules** co-located with components, built on global design
+tokens.
 
 ## Project conventions
 
@@ -19,7 +19,6 @@ design tokens. No Tailwind or other utility-class framework.
 
 ## Do not
 
-- Do not reintroduce Tailwind or utility-class frameworks.
 - Do not hardcode colors — use the token variables.
 - Do not use inline `style` except for trivial, one-off values.
 - Do not duplicate token definitions outside `globals.css`.

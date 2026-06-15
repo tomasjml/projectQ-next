@@ -1,4 +1,4 @@
-/* Design tokens + minimal global reset. Pure CSS — no Tailwind. */
+/* Design tokens + minimal global reset. */
 
 :root {
   --radius: 0.625rem;
