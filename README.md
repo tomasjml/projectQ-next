@@ -40,18 +40,18 @@ pnpm dev                    # http://localhost:3000
 
 ## Scripts
 
-| Script | Description |
-| --- | --- |
-| `pnpm dev` | Start the dev server (Turbopack) |
-| `pnpm build` | Production build (standalone output) |
-| `pnpm start` | Run the production server |
-| `pnpm lint` / `pnpm lint:fix` | ESLint |
-| `pnpm typecheck` | `tsc --noEmit` |
-| `pnpm test` / `pnpm test:run` | Vitest (watch / once) |
-| `pnpm test:e2e` | Playwright E2E |
-| `pnpm db:generate` / `db:migrate` / `db:studio` | Drizzle Kit |
-| `pnpm docker:dev` | Build + run the full stack in Docker |
-| `pnpm docker:prod` | Run the production compose stack |
+| Script                                          | Description                          |
+| ----------------------------------------------- | ------------------------------------ |
+| `pnpm dev`                                      | Start the dev server (Turbopack)     |
+| `pnpm build`                                    | Production build (standalone output) |
+| `pnpm start`                                    | Run the production server            |
+| `pnpm lint` / `pnpm lint:fix`                   | ESLint                               |
+| `pnpm typecheck`                                | `tsc --noEmit`                       |
+| `pnpm test` / `pnpm test:run`                   | Vitest (watch / once)                |
+| `pnpm test:e2e`                                 | Playwright E2E                       |
+| `pnpm db:generate` / `db:migrate` / `db:studio` | Drizzle Kit                          |
+| `pnpm docker:dev`                               | Build + run the full stack in Docker |
+| `pnpm docker:prod`                              | Run the production compose stack     |
 
 ## Docker
 

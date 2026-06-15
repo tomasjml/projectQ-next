@@ -6,12 +6,12 @@ Invalid or missing variables fail the boot (and the build, unless explicitly ski
 
 ## Variables
 
-| Variable | Scope | Description |
-| --- | --- | --- |
-| `NODE_ENV` | server | `development` \| `test` \| `production` |
-| `NEXT_PUBLIC_APP_URL` | client | Public base URL of the app |
-| `DATABASE_URL` | server | Postgres connection string |
-| `AUTH_SECRET` | server | Auth.js secret (min 32 chars) |
+| Variable              | Scope  | Description                             |
+| --------------------- | ------ | --------------------------------------- |
+| `NODE_ENV`            | server | `development` \| `test` \| `production` |
+| `NEXT_PUBLIC_APP_URL` | client | Public base URL of the app              |
+| `DATABASE_URL`        | server | Postgres connection string              |
+| `AUTH_SECRET`         | server | Auth.js secret (min 32 chars)           |
 
 ## Rules
 

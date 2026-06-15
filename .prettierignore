@@ -1,0 +1,12 @@
+node_modules
+.next
+storybook-static
+coverage
+playwright-report
+test-results
+build
+dist
+pnpm-lock.yaml
+*.pdf
+.husky/_
+src/server/db/migrations
