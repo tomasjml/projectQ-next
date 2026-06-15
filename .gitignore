@@ -53,3 +53,6 @@ README.local.md
 
 # windows "mark of the web" alternate-data-stream files
 *:Zone.Identifier
+
+*storybook.log
+storybook-static
