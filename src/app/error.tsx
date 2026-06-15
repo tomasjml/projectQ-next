@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
+import styles from "./status.module.css";
 
 export default function Error({
   error,
@@ -17,9 +18,9 @@ export default function Error({
   }, [error]);
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-6 text-center">
-      <h1 className="text-2xl font-semibold">Something went wrong</h1>
-      <p className="text-sm text-[var(--color-muted-foreground)]">
+    <main className={styles.main}>
+      <h1 className={styles.title}>Something went wrong</h1>
+      <p className={styles.body}>
         An unexpected error occurred. The team has been notified.
       </p>
       <Button onClick={reset}>Try again</Button>

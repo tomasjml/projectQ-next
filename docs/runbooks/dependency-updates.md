@@ -12,7 +12,7 @@ Dependabot opens weekly PRs for npm and GitHub Actions (`.github/dependabot.yml`
 ## Higher-risk packages
 
 Give extra scrutiny to: `next`, `react`, `next-auth`, `drizzle-orm`,
-`drizzle-kit`, `tailwindcss`. Verify the app boots and key flows work locally.
+`drizzle-kit`, `storybook`. Verify the app boots and key flows work locally.
 
 ## Supply-chain hygiene
 

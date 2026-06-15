@@ -8,7 +8,7 @@ const meta = {
   parameters: { layout: "centered" },
   args: { placeholder: "you@example.com" },
   render: (args) => (
-    <div className="w-72">
+    <div style={{ width: "18rem" }}>
       <Input {...args} />
     </div>
   ),

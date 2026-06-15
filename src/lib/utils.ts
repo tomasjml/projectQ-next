@@ -1,10 +1,9 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
 
 /**
- * Merge Tailwind class names while resolving conflicts.
- * Used by shadcn/ui components and shared UI.
+ * Join class names conditionally. Pure CSS / CSS Modules project — no Tailwind,
+ * so no class-merging is needed; clsx handles conditional and falsy values.
  */
 export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
+  return clsx(inputs);
 }

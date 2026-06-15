@@ -17,7 +17,8 @@
 │   │   ├── not-found.tsx
 │   │   └── global-error.tsx
 │   ├── components/
-│   │   ├── ui/                # shadcn/ui primitives
+│   │   ├── ui/                # shadcn/ui primitives, one folder per component
+│   │   │   └── button/        #   button.tsx, button.module.css, *.stories.tsx, index.ts
 │   │   ├── shared/
 │   │   ├── forms/
 │   │   └── layout/

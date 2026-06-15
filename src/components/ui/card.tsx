@@ -1,17 +1,11 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import styles from "./card.module.css";
 
 function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div
-      data-slot="card"
-      className={cn(
-        "rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] text-[var(--color-card-foreground)] shadow-sm",
-        className,
-      )}
-      {...props}
-    />
+    <div data-slot="card" className={cn(styles.card, className)} {...props} />
   );
 }
 
@@ -19,7 +13,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-header"
-      className={cn("flex flex-col gap-1.5 p-6", className)}
+      className={cn(styles.header, className)}
       {...props}
     />
   );
@@ -29,7 +23,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={cn("font-semibold leading-none tracking-tight", className)}
+      className={cn(styles.title, className)}
       {...props}
     />
   );
@@ -39,7 +33,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-description"
-      className={cn("text-sm text-[var(--color-muted-foreground)]", className)}
+      className={cn(styles.description, className)}
       {...props}
     />
   );
@@ -49,7 +43,7 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-content"
-      className={cn("p-6 pt-0", className)}
+      className={cn(styles.content, className)}
       {...props}
     />
   );
@@ -59,7 +53,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-footer"
-      className={cn("flex items-center p-6 pt-0", className)}
+      className={cn(styles.footer, className)}
       {...props}
     />
   );

@@ -10,6 +10,7 @@ const eslintConfig = [
       "node_modules/**",
       "next-env.d.ts",
       "src/server/db/migrations/**",
+      "storybook-static/**",
       "playwright-report/**",
       "test-results/**",
       "coverage/**",

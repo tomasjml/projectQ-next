@@ -21,15 +21,17 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <Card className="w-80">
+    <Card style={{ width: "20rem" }}>
       <CardHeader>
         <CardTitle>Create project</CardTitle>
         <CardDescription>Deploy your new project in one click.</CardDescription>
       </CardHeader>
-      <CardContent className="text-sm text-[var(--color-muted-foreground)]">
+      <CardContent
+        style={{ fontSize: "0.875rem", color: "var(--color-muted-foreground)" }}
+      >
         Card content goes here — forms, stats, or any composed UI.
       </CardContent>
-      <CardFooter className="justify-end gap-2">
+      <CardFooter style={{ justifyContent: "flex-end", gap: "0.5rem" }}>
         <Button variant="outline">Cancel</Button>
         <Button>Deploy</Button>
       </CardFooter>

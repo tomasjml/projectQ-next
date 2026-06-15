@@ -17,7 +17,14 @@ export const Default: Story = {};
 
 export const WithInput: Story = {
   render: () => (
-    <div className="flex w-72 flex-col gap-2">
+    <div
+      style={{
+        display: "flex",
+        width: "18rem",
+        flexDirection: "column",
+        gap: "0.5rem",
+      }}
+    >
       <Label htmlFor="email">Email</Label>
       <Input id="email" type="email" placeholder="you@example.com" />
     </div>

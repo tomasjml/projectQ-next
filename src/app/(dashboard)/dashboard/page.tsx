@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { getCurrentUser } from "@/server/auth/current-user";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -19,8 +20,8 @@ export default async function DashboardPage() {
   const user = await getCurrentUser();
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 px-6 py-16">
-      <h1 className="text-3xl font-semibold tracking-tight">Dashboard</h1>
+    <main className={styles.main}>
+      <h1 className={styles.heading}>Dashboard</h1>
       <Card>
         <CardHeader>
           <CardTitle>Session</CardTitle>
@@ -30,7 +31,7 @@ export default async function DashboardPage() {
               : "No active session. Configure an Auth.js provider to sign in."}
           </CardDescription>
         </CardHeader>
-        <CardContent className="text-sm text-[var(--color-muted-foreground)]">
+        <CardContent className={styles.cardBody}>
           Build product surfaces under <code>src/app/(dashboard)</code> and keep
           data access in <code>src/server/dal</code>.
         </CardContent>

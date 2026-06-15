@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-16">
+    <main className={styles.main}>
       <Card>
         <CardHeader>
           <CardTitle>Sign in</CardTitle>
@@ -26,12 +27,12 @@ export default function LoginPage() {
             <code>src/server/auth/config.ts</code> to enable login.
           </CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-col gap-4">
-          <div className="flex flex-col gap-2">
+        <CardContent className={styles.content}>
+          <div className={styles.field}>
             <Label htmlFor="email">Email</Label>
             <Input id="email" type="email" placeholder="you@example.com" />
           </div>
-          <Button className="w-full" disabled>
+          <Button className={styles.submit} disabled>
             Continue
           </Button>
         </CardContent>

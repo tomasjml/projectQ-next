@@ -10,7 +10,7 @@ Official documentation for every major technology in the boilerplate.
 
 ## UI
 
-- Tailwind CSS — https://tailwindcss.com/docs
+- CSS Modules (Next.js) — https://nextjs.org/docs/app/getting-started/css
 - shadcn/ui — https://ui.shadcn.com
 - Radix UI — https://www.radix-ui.com
 - Lucide — https://lucide.dev

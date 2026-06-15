@@ -13,20 +13,27 @@ type Story = StoryObj<typeof meta>;
 
 export const Horizontal: Story = {
   render: () => (
-    <div className="w-64">
-      <p className="text-sm">Above the line</p>
-      <Separator className="my-3" />
-      <p className="text-sm">Below the line</p>
+    <div style={{ width: "16rem" }}>
+      <p style={{ fontSize: "0.875rem" }}>Above the line</p>
+      <Separator style={{ margin: "0.75rem 0" }} />
+      <p style={{ fontSize: "0.875rem" }}>Below the line</p>
     </div>
   ),
 };
 
 export const Vertical: Story = {
   render: () => (
-    <div className="flex h-10 items-center gap-3">
-      <span className="text-sm">Left</span>
+    <div
+      style={{
+        display: "flex",
+        height: "2.5rem",
+        alignItems: "center",
+        gap: "0.75rem",
+      }}
+    >
+      <span style={{ fontSize: "0.875rem" }}>Left</span>
       <Separator orientation="vertical" />
-      <span className="text-sm">Right</span>
+      <span style={{ fontSize: "0.875rem" }}>Right</span>
     </div>
   ),
 };

@@ -18,11 +18,13 @@ repo), built on Radix UI. Config lives in `components.json`.
 
 ## Project conventions
 
-- Keep generated components in `src/components/ui`.
-- Customize components intentionally.
-- Prefer composition over heavy wrappers.
-- Document major design changes.
-- Add more primitives with `pnpm dlx shadcn@latest add <name>`.
+- Keep each primitive in its own folder, `src/components/ui/<name>/`
+  (component, `*.module.css`, stories, `index.ts` barrel). Import via the folder,
+  e.g. `@/components/ui/button`.
+- This project styles with **pure CSS Modules**, not Tailwind — the `shadcn` CLI
+  is not used (it emits Tailwind). Port new primitives by hand: copy the Radix
+  structure, then style with a CSS Module using the design tokens.
+- Customize components intentionally; prefer composition over heavy wrappers.
 
 ## Do not
 

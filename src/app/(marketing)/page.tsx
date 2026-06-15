@@ -12,6 +12,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { APP_DESCRIPTION, APP_NAME } from "@/lib/constants";
 import { routes } from "@/lib/routes";
+import styles from "./page.module.css";
 
 const pillars = [
   {
@@ -30,16 +31,14 @@ const pillars = [
 
 export default function MarketingHomePage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center gap-10 px-6 py-16">
-      <section className="flex flex-col gap-4">
-        <Badge variant="secondary" className="w-fit">
+    <main className={styles.main}>
+      <section className={styles.hero}>
+        <Badge variant="secondary" className={styles.badge}>
           Next.js 2026 boilerplate
         </Badge>
-        <h1 className="text-4xl font-semibold tracking-tight">{APP_NAME}</h1>
-        <p className="text-lg text-[var(--color-muted-foreground)]">
-          {APP_DESCRIPTION}
-        </p>
-        <div className="flex flex-wrap gap-3">
+        <h1 className={styles.title}>{APP_NAME}</h1>
+        <p className={styles.subtitle}>{APP_DESCRIPTION}</p>
+        <div className={styles.actions}>
           <Button asChild>
             <Link href={routes.dashboard}>Open dashboard</Link>
           </Button>
@@ -51,14 +50,14 @@ export default function MarketingHomePage() {
 
       <Separator />
 
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className={styles.grid}>
         {pillars.map((pillar) => (
           <Card key={pillar.title}>
             <CardHeader>
               <CardTitle>{pillar.title}</CardTitle>
               <CardDescription>{pillar.body}</CardDescription>
             </CardHeader>
-            <CardContent className="text-sm text-[var(--color-muted-foreground)]">
+            <CardContent className={styles.cardBody}>
               Read the docs in <code>docs/</code>.
             </CardContent>
           </Card>
