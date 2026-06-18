@@ -1,4 +1,4 @@
-# Next Product Boilerplate
+# Projectq Next
 
 A small, secure, well-documented Next.js product spine for 2026. Strong defaults,
 clean boundaries, no vendor lock-in maze.

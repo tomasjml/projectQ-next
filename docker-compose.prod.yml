@@ -3,7 +3,7 @@ services:
     build:
       context: .
       target: runner
-    container_name: next_product_boilerplate_app_prod
+    container_name: projectq_next_app_prod
     restart: unless-stopped
     ports:
       - "3000:3000"
@@ -15,7 +15,7 @@ services:
 
   db:
     image: postgres:17-alpine
-    container_name: next_product_boilerplate_db_prod
+    container_name: projectq_next_db_prod
     restart: unless-stopped
     environment:
       POSTGRES_USER: app
