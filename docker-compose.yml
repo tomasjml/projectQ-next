@@ -3,7 +3,7 @@ services:
     build:
       context: .
       target: dev
-    container_name: next_boilerplate_app
+    container_name: next_product_boilerplate_app
     command: pnpm dev
     ports:
       - "3000:3000"
@@ -24,7 +24,7 @@ services:
 
   db:
     image: postgres:17-alpine
-    container_name: next_boilerplate_db
+    container_name: next_product_boilerplate_db
     restart: unless-stopped
     ports:
       - "5432:5432"
@@ -42,7 +42,7 @@ services:
 
   redis:
     image: redis:8-alpine
-    container_name: next_boilerplate_redis
+    container_name: next_product_boilerplate_redis
     restart: unless-stopped
     ports:
       - "6379:6379"
@@ -57,7 +57,7 @@ services:
 
   mailpit:
     image: axllent/mailpit:latest
-    container_name: next_boilerplate_mailpit
+    container_name: next_product_boilerplate_mailpit
     restart: unless-stopped
     ports:
       - "8025:8025"

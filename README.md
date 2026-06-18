@@ -52,6 +52,25 @@ pnpm dev                    # http://localhost:3000
 | `pnpm db:generate` / `db:migrate` / `db:studio` | Drizzle Kit                          |
 | `pnpm docker:dev`                               | Build + run the full stack in Docker |
 | `pnpm docker:prod`                              | Run the production compose stack     |
+| `pnpm rename --to <new-slug>`                   | Rename the project (see below)       |
+| `pnpm audit:names`                              | Find leftover old-name references    |
+
+## Renaming the project
+
+The boilerplate ships a rename script that updates every name form across the repo in one command.
+
+```bash
+pnpm rename --to my-app-name
+```
+
+This updates `package.json`, `src/lib/constants.ts`, `README.md`, Docker Compose container names, and `.env` files, then prints a ripgrep audit of anything still referencing the old name.
+
+```bash
+pnpm rename --to my-app-name --dry-run  # preview without touching files
+pnpm audit:names                         # scan for old-name leftovers at any time
+```
+
+The script derives all name forms automatically — slug, display name, camelCase, snake_case, UPPER_SNAKE, env prefix — from the single slug you provide. After running it, follow the manual checklist in [`docs/RENAMING_PROJECT.md`](docs/RENAMING_PROJECT.md) for the steps that can't be automated (GitHub repo, Vercel project, OAuth callbacks, etc.).
 
 ## Docker
 

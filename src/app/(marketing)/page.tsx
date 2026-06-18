@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { APP_DESCRIPTION, APP_NAME } from "@/lib/constants";
+import { APP_BADGE, APP_DESCRIPTION, APP_NAME } from "@/lib/constants";
 import { routes } from "@/lib/routes";
 import styles from "./page.module.css";
 
@@ -34,7 +34,7 @@ export default function MarketingHomePage() {
     <main className={styles.main}>
       <section className={styles.hero}>
         <Badge variant="secondary" className={styles.badge}>
-          Next.js 2026 boilerplate
+          {APP_BADGE}
         </Badge>
         <h1 className={styles.title}>{APP_NAME}</h1>
         <p className={styles.subtitle}>{APP_DESCRIPTION}</p>

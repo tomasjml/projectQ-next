@@ -28,7 +28,9 @@
     "docker:prod": "docker compose -f docker-compose.prod.yml up --build -d",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "prepare": "husky"
+    "prepare": "husky",
+    "rename": "node scripts/rename.mjs",
+    "audit:names": "node scripts/rename.mjs --audit"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,mjs,cjs,json,css,md,mdx,yml,yaml}": "prettier --write"
