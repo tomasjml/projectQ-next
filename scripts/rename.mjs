@@ -9,7 +9,7 @@
  *
  * Usage:
  *   node scripts/rename.mjs --to "my-new-project"
- *   node scripts/rename.mjs --to "my-new-project" --from "next-product-boilerplate"
+ *   node scripts/rename.mjs --to "my-new-project" --from "old-slug"
  *   node scripts/rename.mjs --audit          # just audit, no changes
  *   node scripts/rename.mjs --dry-run --to "my-new-project"
  */
