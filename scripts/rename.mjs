@@ -141,13 +141,7 @@ const rows = [
   ["snake_case", OLD.snake, NEW.snake],
   ["UPPER_SNAKE", OLD.upperSnake, NEW.upperSnake],
   ["env prefix", OLD.envPrefix, NEW.envPrefix],
-  [
-    "folder",
-    basename(ROOT),
-    basename(ROOT) === OLD.slug
-      ? NEW.slug
-      : basename(ROOT) + " (no match, skipped)",
-  ],
+  ["folder", basename(ROOT), NEW.slug],
 ];
 for (const [form, old, nw] of rows) {
   console.log(`  ${form.padEnd(16)} ${old.padEnd(28)} → ${nw}`);
@@ -288,7 +282,9 @@ const currentFolder = basename(ROOT);
 const parentDir = resolve(ROOT, "..");
 const newFolderPath = resolve(parentDir, NEW.slug);
 
-if (currentFolder === OLD.slug) {
+if (currentFolder === NEW.slug) {
+  console.log(`ℹ️   Folder already named "${NEW.slug}" — no rename needed.\n`);
+} else {
   try {
     renameSync(ROOT, newFolderPath);
     console.log(`✅  Folder renamed: ${currentFolder} → ${NEW.slug}`);
@@ -297,13 +293,6 @@ if (currentFolder === OLD.slug) {
     console.error(`⚠️   Folder rename failed: ${err.message}`);
     console.log(`    Rename manually: mv ${currentFolder} ${NEW.slug}\n`);
   }
-} else {
-  console.log(
-    `ℹ️   Folder not renamed — "${currentFolder}" doesn't match old slug "${OLD.slug}".`,
-  );
-  console.log(
-    `    Rename manually if needed: mv ${currentFolder} ${NEW.slug}\n`,
-  );
 }
 
 // ─── Final checklist ──────────────────────────────────────────────────────────
