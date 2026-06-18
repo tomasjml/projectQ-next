@@ -22,6 +22,7 @@ import {
   renameSync,
   statSync,
 } from "fs";
+import { spawnSync } from "child_process";
 import { resolve, dirname, relative, basename } from "path";
 import { fileURLToPath } from "url";
 
@@ -287,8 +288,16 @@ if (currentFolder === NEW.slug) {
 } else {
   try {
     renameSync(ROOT, newFolderPath);
-    console.log(`✅  Folder renamed: ${currentFolder} → ${NEW.slug}`);
-    console.log(`    cd ../${NEW.slug}\n`);
+    console.log(`✅  Folder renamed: ${currentFolder} → ${NEW.slug}\n`);
+    // A subprocess can't change the parent shell's cwd, so we spawn a new
+    // interactive shell rooted in the renamed directory instead.
+    const shell = process.env.SHELL || "/bin/bash";
+    console.log(`🚀  Entering ${NEW.slug}… (type 'exit' to return)\n`);
+    spawnSync(shell, [], {
+      cwd: newFolderPath,
+      stdio: "inherit",
+      env: { ...process.env, PWD: newFolderPath },
+    });
   } catch (err) {
     console.error(`⚠️   Folder rename failed: ${err.message}`);
     console.log(`    Rename manually: mv ${currentFolder} ${NEW.slug}\n`);
