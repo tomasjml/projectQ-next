@@ -4,7 +4,8 @@
  *
  * Derives every name form from the current package.json `name`, then
  * does targeted replacements across the files that matter. Finishes with
- * a ripgrep audit so you can see what (if anything) still needs a manual touch.
+ * a pure-Node.js audit (no system dependencies) and renames the parent
+ * folder if it matches the old slug.
  *
  * Usage:
  *   node scripts/rename.mjs --to "my-new-project"
@@ -13,9 +14,15 @@
  *   node scripts/rename.mjs --dry-run --to "my-new-project"
  */
 
-import { readFileSync, writeFileSync, existsSync } from "fs";
-import { execSync } from "child_process";
-import { resolve, dirname } from "path";
+import {
+  readFileSync,
+  writeFileSync,
+  existsSync,
+  readdirSync,
+  renameSync,
+  statSync,
+} from "fs";
+import { resolve, dirname, relative, basename } from "path";
 import { fileURLToPath } from "url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -134,6 +141,13 @@ const rows = [
   ["snake_case", OLD.snake, NEW.snake],
   ["UPPER_SNAKE", OLD.upperSnake, NEW.upperSnake],
   ["env prefix", OLD.envPrefix, NEW.envPrefix],
+  [
+    "folder",
+    basename(ROOT),
+    basename(ROOT) === OLD.slug
+      ? NEW.slug
+      : basename(ROOT) + " (no match, skipped)",
+  ],
 ];
 for (const [form, old, nw] of rows) {
   console.log(`  ${form.padEnd(16)} ${old.padEnd(28)} → ${nw}`);
@@ -268,6 +282,30 @@ if (remainingCount === 0) {
   console.log("  Review the list and update manually where needed.\n");
 }
 
+// ─── Folder rename ────────────────────────────────────────────────────────────
+
+const currentFolder = basename(ROOT);
+const parentDir = resolve(ROOT, "..");
+const newFolderPath = resolve(parentDir, NEW.slug);
+
+if (currentFolder === OLD.slug) {
+  try {
+    renameSync(ROOT, newFolderPath);
+    console.log(`✅  Folder renamed: ${currentFolder} → ${NEW.slug}`);
+    console.log(`    cd ../${NEW.slug}\n`);
+  } catch (err) {
+    console.error(`⚠️   Folder rename failed: ${err.message}`);
+    console.log(`    Rename manually: mv ${currentFolder} ${NEW.slug}\n`);
+  }
+} else {
+  console.log(
+    `ℹ️   Folder not renamed — "${currentFolder}" doesn't match old slug "${OLD.slug}".`,
+  );
+  console.log(
+    `    Rename manually if needed: mv ${currentFolder} ${NEW.slug}\n`,
+  );
+}
+
 // ─── Final checklist ──────────────────────────────────────────────────────────
 
 console.log("📋  Manual checklist (script cannot do these):\n");
@@ -288,6 +326,15 @@ console.log();
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
+/** Escape special regex characters in a literal string. */
+function escapeRegex(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/**
+ * Walk the project tree and print every line that contains any name form.
+ * Pure Node.js — no system dependencies.
+ */
 function runAudit(forms) {
   const patterns = [
     forms.slug,
@@ -297,38 +344,53 @@ function runAudit(forms) {
     forms.snake,
     forms.upperSnake,
   ]
-    // Deduplicate (camel === slug when single-word names)
     .filter((v, i, arr) => arr.indexOf(v) === i)
-    .join("|");
+    .map(escapeRegex);
 
-  const cmd = [
-    "rg",
-    "--color=always",
-    "-n",
-    "--hidden",
-    "--glob=!node_modules",
-    "--glob=!.next",
-    "--glob=!dist",
-    "--glob=!coverage",
-    "--glob=!pnpm-lock.yaml",
-    "--glob=!package-lock.json",
-    `"${patterns}"`,
-    ".",
-  ].join(" ");
+  const regex = new RegExp(patterns.join("|"));
 
-  try {
-    const output = execSync(cmd, { cwd: ROOT, encoding: "utf8" });
-    const lines = output.trim().split("\n").filter(Boolean);
-    if (lines.length > 0) {
-      for (const line of lines) {
-        console.log("  " + line);
+  const SKIP_DIRS = new Set([
+    "node_modules",
+    ".next",
+    "dist",
+    "coverage",
+    ".git",
+  ]);
+  const SKIP_FILES = new Set(["pnpm-lock.yaml", "package-lock.json"]);
+
+  let total = 0;
+
+  function walk(dir) {
+    let entries;
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      const fullPath = resolve(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (!SKIP_DIRS.has(entry.name)) walk(fullPath);
+      } else if (entry.isFile()) {
+        if (SKIP_FILES.has(entry.name)) continue;
+        let content;
+        try {
+          content = readFileSync(fullPath, "utf8");
+        } catch {
+          continue; // skip binary files
+        }
+        const lines = content.split("\n");
+        const relPath = relative(ROOT, fullPath);
+        for (let i = 0; i < lines.length; i++) {
+          if (regex.test(lines[i])) {
+            console.log(`  ${relPath}:${i + 1}: ${lines[i].trim()}`);
+            total++;
+          }
+        }
       }
     }
-    return lines.length;
-  } catch (err) {
-    // rg exits 1 when no matches — that's success for us
-    if (err.status === 1) return 0;
-    console.error("  rg error:", err.message);
-    return -1;
   }
+
+  walk(ROOT);
+  return total;
 }
