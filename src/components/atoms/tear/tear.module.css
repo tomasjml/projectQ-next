@@ -1,0 +1,26 @@
+/* Qeep ticket-tear divider — a row of half-circle punches (radial-gradient)
+ * reading as a perforated rip line. */
+.tear {
+  height: 26px;
+  width: 100%;
+}
+
+.dark {
+  background-color: var(--black);
+  background-image: radial-gradient(
+    circle at 13px 13px,
+    var(--paper) 6px,
+    transparent 6.5px
+  );
+  background-size: 40px 26px;
+}
+
+.paper {
+  background-color: var(--paper);
+  background-image: radial-gradient(
+    circle at 13px 13px,
+    var(--black) 6px,
+    transparent 6.5px
+  );
+  background-size: 40px 26px;
+}

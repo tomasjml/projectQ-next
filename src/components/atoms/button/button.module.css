@@ -1,0 +1,154 @@
+/* Qeep button — one clipped skeleton, several fills. Default interaction is a
+ * color flip on hover (no motion); the .tactile modifier adds a hard press. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  height: 2.5rem;
+  padding: 0 1.5rem;
+  border: var(--border-weight) solid transparent;
+  border-radius: 0;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--clip-md)) 0,
+    100% var(--clip-md),
+    100% 100%,
+    0 100%
+  );
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  cursor: pointer;
+  outline: none;
+  transition:
+    color var(--dur-instant) ease,
+    background-color var(--dur-instant) ease,
+    border-color var(--dur-instant) ease;
+}
+
+.button svg {
+  pointer-events: none;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.button:disabled {
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+/* ---- sizes ---- */
+.sm {
+  height: 2.125rem;
+  padding: 0 1rem;
+  font-size: 0.75rem;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--clip-sm)) 0,
+    100% var(--clip-sm),
+    100% 100%,
+    0 100%
+  );
+}
+.lg {
+  height: 3rem;
+  padding: 0 2.25rem;
+  font-size: 0.875rem;
+}
+.icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+}
+
+/* ---- variants (color flip on hover) ---- */
+.default {
+  background-color: var(--orange);
+  color: #fff;
+}
+.default:hover {
+  background-color: var(--black);
+  color: var(--paper);
+}
+
+.secondary {
+  background-color: var(--black);
+  color: var(--paper);
+}
+.secondary:hover {
+  background-color: var(--orange);
+  color: #fff;
+}
+
+.accent {
+  background-color: var(--lime);
+  color: var(--black);
+  border-color: var(--black);
+}
+.accent:hover {
+  background-color: var(--black);
+  color: var(--lime);
+}
+
+.destructive {
+  background-color: var(--orange);
+  color: #fff;
+}
+.destructive:hover {
+  background-color: var(--black);
+  color: var(--orange);
+}
+
+.outline {
+  background-color: transparent;
+  color: var(--ink);
+  border-color: var(--black);
+}
+.outline:hover {
+  background-color: var(--black);
+  color: var(--paper);
+}
+
+.ghost {
+  background-color: transparent;
+  color: var(--ink);
+}
+.ghost:hover {
+  background-color: var(--off);
+  color: var(--ink);
+}
+
+.link {
+  background-color: transparent;
+  color: var(--orange);
+  clip-path: none;
+  padding: 0;
+  height: auto;
+  text-underline-offset: 4px;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ---- hard-press modifier ---- */
+.tactile {
+  box-shadow: var(--shadow-hard);
+  transition:
+    transform var(--dur-instant) var(--ease),
+    box-shadow var(--dur-instant) var(--ease),
+    background-color var(--dur-instant) ease,
+    color var(--dur-instant) ease;
+}
+.tactile:hover {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-hard-sm);
+}
+.tactile:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--black);
+}

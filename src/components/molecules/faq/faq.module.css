@@ -1,0 +1,74 @@
+/* Qeep FAQ — hairline-ruled rows. Open state indents + tints; the mono "+"
+ * rotates 45° into an "×". CSS-only max-height collapse. */
+.faq {
+  width: 100%;
+}
+
+.item {
+  border-bottom: var(--border-weight) solid var(--black);
+  transition:
+    padding-left var(--dur-standard) var(--ease),
+    background var(--dur-standard) var(--ease);
+}
+
+.item:first-of-type {
+  border-top: var(--border-weight) solid var(--black);
+}
+
+.item.open {
+  padding-left: 18px;
+  background: var(--off);
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.125rem 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: color var(--dur-instant) ease;
+}
+
+.question:hover,
+.open .question {
+  color: var(--orange);
+}
+
+.arrow {
+  flex-shrink: 0;
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 1.25rem;
+  color: var(--orange);
+  transition: transform var(--dur-standard) ease;
+}
+
+.open .arrow {
+  transform: rotate(45deg);
+}
+
+.answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.open .answer {
+  max-height: 320px;
+}
+
+.answerInner {
+  padding: 0 18px 1.375rem 0;
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--ink);
+}

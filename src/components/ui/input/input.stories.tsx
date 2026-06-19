@@ -1,27 +1,12 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta } from "@storybook/nextjs-vite";
 
-import { Input } from "./input";
+import { Input } from "@/components/atoms/input";
 
+/** @deprecated Use `Atoms/Input`. This entry is hidden and kept for compat. */
 const meta = {
-  title: "UI/Input",
+  title: "Deprecated/ui/Input",
   component: Input,
-  parameters: { layout: "centered" },
-  args: { placeholder: "you@example.com" },
-  render: (args) => (
-    <div style={{ width: "18rem" }}>
-      <Input {...args} />
-    </div>
-  ),
+  tags: ["!dev", "!autodocs"],
 } satisfies Meta<typeof Input>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-export const Email: Story = { args: { type: "email" } };
-export const Password: Story = {
-  args: { type: "password", placeholder: "••••••••" },
-};
-export const Disabled: Story = {
-  args: { disabled: true, defaultValue: "Disabled" },
-};

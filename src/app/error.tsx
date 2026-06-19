@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/atoms/button";
 import styles from "./status.module.css";
 
 export default function Error({

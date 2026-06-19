@@ -1,15 +1,15 @@
 import Link from "next/link";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/atoms/badge";
+import { Button } from "@/components/atoms/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
+} from "@/components/atoms/card";
+import { Separator } from "@/components/atoms/separator";
 import { APP_BADGE, APP_DESCRIPTION, APP_NAME } from "@/lib/constants";
 import { routes } from "@/lib/routes";
 import styles from "./page.module.css";

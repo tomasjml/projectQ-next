@@ -1,32 +1,12 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta } from "@storybook/nextjs-vite";
 
-import { Input } from "../input";
-import { Label } from "./label";
+import { Label } from "@/components/atoms/label";
 
+/** @deprecated Use `Atoms/Label`. This entry is hidden and kept for compat. */
 const meta = {
-  title: "UI/Label",
+  title: "Deprecated/ui/Label",
   component: Label,
-  parameters: { layout: "centered" },
-  args: { children: "Email" },
+  tags: ["!dev", "!autodocs"],
 } satisfies Meta<typeof Label>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-
-export const WithInput: Story = {
-  render: () => (
-    <div
-      style={{
-        display: "flex",
-        width: "18rem",
-        flexDirection: "column",
-        gap: "0.5rem",
-      }}
-    >
-      <Label htmlFor="email">Email</Label>
-      <Input id="email" type="email" placeholder="you@example.com" />
-    </div>
-  ),
-};

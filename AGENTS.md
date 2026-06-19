@@ -36,7 +36,16 @@ Authenticate and authorize inside every mutation.
 
 Use CSS Modules (`*.module.css`) co-located with each component, plus the global design tokens in `src/styles/globals.css`.
 
-shadcn/ui-derived primitives live one-per-folder in `src/components/ui/<name>/` (component, `*.module.css`, stories, `index.ts` barrel), styled with CSS Modules and the `--color-*` / `--radius-*` tokens.
+Components follow Atomic Design and live one-per-folder (component, `*.module.css`, stories, `index.ts` barrel):
+
+- Atoms — smallest primitives — in `src/components/atoms/<name>/`.
+- Molecules — small compositions of atoms (forms, cards, accordions) — in `src/components/molecules/<name>/`.
+
+Both layers expose a barrel (`atoms/index.ts`, `molecules/index.ts`). Style with CSS Modules and the brand tokens in `globals.css`: `--paper/--ink/--orange/--purple/--lime/--blue`, the `--color-*` semantic aliases, `--clip-*`, `--shadow-hard*`, `--border-weight`, and `--ease`. Reference tokens via `var(--…)`; never hard-code hex/oklch values in components.
+
+The visual language is the neo-brutalist **Qeep** system (see `docs/QeepDesignSystemFinal.html` and `docs/design-system/atomic-components.md`): flat surfaces, a single 1.5px ink stroke, clipped top-right corners (`clip-path`), offset hard shadows (no blur), and one house easing curve.
+
+`src/components/ui/` is **deprecated** — its files re-export the matching atoms for backward compatibility and the folder can be removed (`git rm -r src/components/ui`).
 
 Style via CSS Modules; avoid inline styles except trivial one-offs.
 

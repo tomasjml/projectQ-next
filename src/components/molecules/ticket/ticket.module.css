@@ -1,0 +1,81 @@
+/* Qeep paper ticket — warm stock, hard offset shadow, perforation notches and
+ * a faux barcode built from a repeating linear-gradient (no image). */
+.ticket {
+  position: relative;
+  display: inline-block;
+  min-width: 160px;
+  padding: 0.875rem 1.5rem 0.625rem;
+  background: var(--paper-stock);
+  color: var(--ink);
+  border: var(--border-weight) solid var(--black);
+  box-shadow: 6px 6px 0 var(--shadow-ticket);
+  text-align: center;
+}
+
+.tilt {
+  transform: rotate(-7deg);
+}
+
+/* perforation half-moons punched into the left/right edges */
+.ticket::before,
+.ticket::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  background: var(--paper);
+  border: var(--border-weight) solid var(--black);
+  border-radius: 50%;
+}
+.ticket::before {
+  left: -8px;
+}
+.ticket::after {
+  right: -8px;
+}
+
+.top {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gray);
+}
+
+.number {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.accent {
+  font-style: normal;
+  color: var(--orange);
+}
+
+.caption {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+  margin-bottom: 0.625rem;
+}
+
+.barcode {
+  height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--black) 0 2px,
+    transparent 2px 4px,
+    var(--black) 4px 5px,
+    transparent 5px 9px,
+    var(--black) 9px 12px,
+    transparent 12px 14px
+  );
+}

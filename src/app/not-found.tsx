@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/atoms/button";
 import { routes } from "@/lib/routes";
 import styles from "./status.module.css";
 

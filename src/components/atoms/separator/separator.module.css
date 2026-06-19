@@ -1,0 +1,15 @@
+/* Qeep separator — the single consistent ink rule. */
+.separator {
+  flex-shrink: 0;
+  background-color: var(--color-border);
+}
+
+.separator[data-orientation="horizontal"] {
+  height: var(--border-weight);
+  width: 100%;
+}
+
+.separator[data-orientation="vertical"] {
+  height: 100%;
+  width: var(--border-weight);
+}

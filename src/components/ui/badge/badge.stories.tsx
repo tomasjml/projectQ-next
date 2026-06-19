@@ -1,24 +1,12 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { Meta } from "@storybook/nextjs-vite";
 
-import { Badge } from "./badge";
+import { Badge } from "@/components/atoms/badge";
 
+/** @deprecated Use `Atoms/Badge`. This entry is hidden and kept for compat. */
 const meta = {
-  title: "UI/Badge",
+  title: "Deprecated/ui/Badge",
   component: Badge,
-  parameters: { layout: "centered" },
-  argTypes: {
-    variant: {
-      control: "select",
-      options: ["default", "secondary", "destructive", "outline"],
-    },
-  },
-  args: { children: "Badge" },
+  tags: ["!dev", "!autodocs"],
 } satisfies Meta<typeof Badge>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
-export const Secondary: Story = { args: { variant: "secondary" } };
-export const Destructive: Story = { args: { variant: "destructive" } };
-export const Outline: Story = { args: { variant: "outline" } };

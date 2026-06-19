@@ -6,7 +6,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/components/atoms/card";
 import { getCurrentUser } from "@/server/auth/current-user";
 import styles from "./page.module.css";
 
