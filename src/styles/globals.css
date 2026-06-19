@@ -22,11 +22,13 @@
   --purple: #6b4fff; /* brand / interactive / inputs    */
   --lime: #cdff2e; /* success / spotlight / selection */
   --blue: #3d8bff; /* tertiary accent                 */
+  --white: #ffffff; /* text/knob on accent & dark fills */
 
   /* ---- Alpha tokens (recurring) ---------------------------------------- */
   --grid: rgba(0, 0, 0, 0.08); /* graph-paper grid lines on light    */
   --grid-dark: rgba(255, 255, 255, 0.05); /* grid on dark posters      */
   --alpha-border-dark: rgba(255, 255, 255, 0.28); /* rules on dark      */
+  --white-soft: rgba(255, 255, 255, 0.55); /* placeholder on brand fill */
   --shadow-ticket: rgba(10, 10, 10, 0.85); /* hard ticket offset        */
 
   /* ---- Structural language --------------------------------------------- */
@@ -40,6 +42,24 @@
   --clip-lg: 14px; /* nav, inputs, cards              */
   --clip-xl: 16px; /* feature cards                   */
   --clip-2xl: 20px; /* large shells / visuals          */
+
+  /* Spacing scale (2px-grid; names track Tailwind's rem steps). Use these
+     for padding / gap / margin instead of hand-typed rem literals. */
+  --space-0-5: 0.125rem; /* 2px  */
+  --space-1: 0.25rem; /* 4px  */
+  --space-1-5: 0.375rem; /* 6px  */
+  --space-2: 0.5rem; /* 8px  */
+  --space-2-5: 0.625rem; /* 10px */
+  --space-3: 0.75rem; /* 12px */
+  --space-3-5: 0.875rem; /* 14px */
+  --space-4: 1rem; /* 16px */
+  --space-4-5: 1.125rem; /* 18px */
+  --space-5: 1.25rem; /* 20px */
+  --space-6: 1.5rem; /* 24px */
+  --space-7: 1.75rem; /* 28px */
+  --space-9: 2.25rem; /* 36px */
+  --space-10: 2.5rem; /* 40px */
+  --space-16: 4rem; /* 64px — page-shell vertical padding */
 
   /* Hard offset shadows (no blur — depth is offset + clip only). */
   --shadow-hard: 5px 5px 0 var(--black);

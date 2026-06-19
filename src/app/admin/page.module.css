@@ -4,8 +4,8 @@
   min-height: 100vh;
   max-width: 48rem;
   flex-direction: column;
-  gap: 1.5rem;
-  padding: 4rem 1.5rem;
+  gap: var(--space-6);
+  padding: var(--space-16) var(--space-6);
 }
 
 .heading {

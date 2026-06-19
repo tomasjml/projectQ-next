@@ -17,7 +17,7 @@
   display: flex;
   flex-direction: column;
   width: 240px;
-  padding: 1.75rem 1.5rem;
+  padding: var(--space-7) var(--space-6);
   background: var(--paper);
   color: var(--ink);
   border: var(--border-weight) solid var(--black);
@@ -41,11 +41,11 @@
 
 .badge {
   align-self: flex-start;
-  margin-bottom: 0.875rem;
+  margin-bottom: var(--space-3-5);
 }
 
 .price {
-  margin-top: 0.375rem;
+  margin-top: var(--space-1-5);
   font-family: var(--font-space-grotesk), sans-serif;
   font-size: 3rem;
   font-weight: 700;
@@ -54,7 +54,7 @@
 }
 
 .period {
-  margin-left: 0.25rem;
+  margin-left: var(--space-1);
   font-size: 0.875rem;
   font-weight: 400;
   color: var(--gray);
@@ -62,11 +62,11 @@
 
 .features {
   list-style: none;
-  margin: 1.25rem 0;
+  margin: var(--space-5) 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-2);
   font-family: var(--font-dm-mono), monospace;
   font-size: 0.75rem;
 }
@@ -74,7 +74,7 @@
 .feature {
   display: flex;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 .feature::before {
   content: "→";

@@ -14,18 +14,18 @@
 }
 
 .input {
-  padding: 0.875rem 1.125rem;
+  padding: var(--space-3-5) var(--space-4-5);
   background: var(--purple);
   border: none;
   font-family: var(--font-dm-mono), monospace;
   font-size: 0.8125rem;
-  color: #fff;
+  color: var(--white);
   outline: none;
   width: 240px;
 }
 
 .input::placeholder {
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--white-soft);
 }
 
 .input:focus {
@@ -36,13 +36,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.875rem 1rem;
+  padding: var(--space-3-5) var(--space-4);
   background: var(--black);
-  color: #fff;
+  color: var(--white);
   border: none;
   font-size: 0.9375rem;
   cursor: pointer;
-  transition: background var(--dur-instant) ease;
+  transition: background var(--dur-instant) var(--ease);
 }
 
 .button:hover {

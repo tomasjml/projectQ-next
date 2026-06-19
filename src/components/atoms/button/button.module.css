@@ -4,12 +4,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   white-space: nowrap;
   height: 2.5rem;
-  padding: 0 1.5rem;
+  padding: 0 var(--space-6);
   border: var(--border-weight) solid transparent;
-  border-radius: 0;
+  border-radius: var(--radius);
   clip-path: polygon(
     0 0,
     calc(100% - var(--clip-md)) 0,
@@ -25,9 +25,9 @@
   cursor: pointer;
   outline: none;
   transition:
-    color var(--dur-instant) ease,
-    background-color var(--dur-instant) ease,
-    border-color var(--dur-instant) ease;
+    color var(--dur-instant) var(--ease),
+    background-color var(--dur-instant) var(--ease),
+    border-color var(--dur-instant) var(--ease);
 }
 
 .button svg {
@@ -45,7 +45,7 @@
 /* ---- sizes ---- */
 .sm {
   height: 2.125rem;
-  padding: 0 1rem;
+  padding: 0 var(--space-4);
   font-size: 0.75rem;
   clip-path: polygon(
     0 0,
@@ -57,7 +57,7 @@
 }
 .lg {
   height: 3rem;
-  padding: 0 2.25rem;
+  padding: 0 var(--space-9);
   font-size: 0.875rem;
 }
 .icon {
@@ -69,7 +69,7 @@
 /* ---- variants (color flip on hover) ---- */
 .default {
   background-color: var(--orange);
-  color: #fff;
+  color: var(--white);
 }
 .default:hover {
   background-color: var(--black);
@@ -82,7 +82,7 @@
 }
 .secondary:hover {
   background-color: var(--orange);
-  color: #fff;
+  color: var(--white);
 }
 
 .accent {
@@ -97,7 +97,7 @@
 
 .destructive {
   background-color: var(--orange);
-  color: #fff;
+  color: var(--white);
 }
 .destructive:hover {
   background-color: var(--black);
@@ -141,8 +141,8 @@
   transition:
     transform var(--dur-instant) var(--ease),
     box-shadow var(--dur-instant) var(--ease),
-    background-color var(--dur-instant) ease,
-    color var(--dur-instant) ease;
+    background-color var(--dur-instant) var(--ease),
+    color var(--dur-instant) var(--ease);
 }
 .tactile:hover {
   transform: translate(2px, 2px);

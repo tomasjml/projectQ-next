@@ -4,7 +4,7 @@
   position: relative;
   display: inline-block;
   min-width: 160px;
-  padding: 0.875rem 1.5rem 0.625rem;
+  padding: var(--space-3-5) var(--space-6) var(--space-2-5);
   background: var(--paper-stock);
   color: var(--ink);
   border: var(--border-weight) solid var(--black);
@@ -64,7 +64,7 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--gray);
-  margin-bottom: 0.625rem;
+  margin-bottom: var(--space-2-5);
 }
 
 .barcode {
