@@ -37,7 +37,7 @@
   },
   "dependencies": {
     "@radix-ui/react-label": "^2.1.9",
-    "@radix-ui/react-separator": "^1.1.9",
+    "@radix-ui/react-separator": "^1.1.10",
     "@radix-ui/react-slot": "^1.2.5",
     "@t3-oss/env-nextjs": "^0.13.11",
     "@vercel/otel": "^2.1.3",
