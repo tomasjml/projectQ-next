@@ -1,21 +1,34 @@
+.holder {
+  display: block;
+  width: 100%;
+}
+
 /* The wrapper carries the clip so the input + welded submit share one cut edge. */
 .wrap {
   display: inline-flex;
   align-items: stretch;
-  background: var(--purple);
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--clip-lg)) 0,
-    100% var(--clip-lg),
-    100% 100%,
-    0 100%
-  );
+  clip-path: var(--clip-path-lg);
   overflow: hidden;
+}
+
+.inline {
+  display: inline-flex;
+}
+
+.stacked {
+  display: flex;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.stacked .input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
 }
 
 .input {
   padding: var(--space-3-5) var(--space-4-5);
-  background: var(--purple);
   border: none;
   font-family: var(--font-dm-mono), monospace;
   font-size: 0.8125rem;
@@ -28,23 +41,90 @@
   color: var(--white-soft);
 }
 
-.input:focus {
-  box-shadow: inset 0 0 0 2px var(--lime);
-}
-
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: var(--space-3-5) var(--space-4);
-  background: var(--black);
-  color: var(--white);
   border: none;
-  font-size: 0.9375rem;
   cursor: pointer;
-  transition: background var(--dur-instant) var(--ease);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-instant) var(--ease),
+    color var(--dur-instant) var(--ease);
 }
 
-.button:hover {
-  background: var(--orange);
+/* ---- brand tone: solid purple field, ink submit flipping orange ---- */
+.brand.wrap {
+  background-color: var(--purple);
+}
+.brand .input {
+  background: var(--purple);
+}
+.brand .input:focus {
+  box-shadow: inset 0 0 0 2px var(--lime);
+}
+.brand .button {
+  background-color: var(--black);
+  color: var(--white);
+}
+.brand .button:hover {
+  background-color: var(--orange);
+}
+
+/* ---- ghost tone: translucent field on a dark/brand ground (CTA) ---- */
+.ghost.wrap {
+  background-color: transparent;
+  clip-path: none;
+}
+.ghost .input {
+  background: rgba(255, 255, 255, 0.14);
+  border: var(--border-weight) solid rgba(255, 255, 255, 0.3);
+  border-right: none;
+  padding: var(--space-4) var(--space-5);
+}
+.ghost .input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+.ghost .input:focus {
+  border-color: var(--lime);
+}
+.ghost .button {
+  padding: var(--space-4) var(--space-6);
+  background-color: var(--black);
+  color: var(--white);
+  border: var(--border-weight) solid var(--black);
+  clip-path: var(--clip-path-md);
+}
+.ghost .button:hover {
+  background-color: var(--lime);
+  color: var(--black);
+  border-color: var(--lime);
+}
+
+.note {
+  margin-top: var(--space-2-5);
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 0.6875rem;
+  color: var(--gray);
+  letter-spacing: 0.02em;
+}
+
+.success {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 0.8125rem;
+}
+.brand.success {
+  color: var(--purple);
+}
+.ghost.success {
+  display: block;
+  margin-top: var(--space-4);
+  padding: var(--space-3-5) var(--space-5);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--lime);
+  text-align: center;
 }

@@ -1,0 +1,37 @@
+/* Industry tablist — ruled cells, the active one fills lime. Sits on a dark
+ * poster, so rules use the embossed white border token. */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border: var(--border-weight) solid var(--alpha-border-dark);
+}
+
+.tab {
+  padding: var(--space-3) var(--space-6);
+  background: transparent;
+  color: var(--white-soft);
+  border: none;
+  border-right: var(--border-weight) solid var(--alpha-border-dark);
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color var(--dur-instant) var(--ease),
+    background var(--dur-instant) var(--ease);
+}
+
+.tab:last-child {
+  border-right: none;
+}
+
+.tab:hover {
+  color: var(--white);
+}
+
+.active {
+  background: var(--lime);
+  color: var(--black);
+  font-weight: 500;
+}

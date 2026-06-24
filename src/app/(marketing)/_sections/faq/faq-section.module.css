@@ -1,0 +1,14 @@
+.faq {
+  background: var(--paper);
+  padding: 90px 4%;
+}
+.inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.head {
+  margin-bottom: 40px;
+}
+.eyebrow {
+  margin-bottom: var(--space-3-5);
+}

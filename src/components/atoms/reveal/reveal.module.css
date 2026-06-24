@@ -1,0 +1,32 @@
+/* Scroll-reveal wrapper — settles from a slide or a scale on enter. */
+.reveal {
+  transition:
+    opacity var(--dur-reveal) var(--ease),
+    transform var(--dur-reveal) var(--ease);
+  will-change: opacity, transform;
+}
+
+.up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.scale {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Never hide content from people who opted out of motion. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .up,
+  .scale {
+    opacity: 1;
+    transform: none;
+  }
+}

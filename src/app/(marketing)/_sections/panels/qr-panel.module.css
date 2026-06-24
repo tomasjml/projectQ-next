@@ -1,0 +1,239 @@
+.scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.sign {
+  background: var(--paper-stock);
+  border: var(--border-weight) solid var(--black);
+  padding: 16px 16px 12px;
+  width: 152px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 8px 8px 0 rgba(205, 255, 46, 0.9);
+  flex-shrink: 0;
+  transform: rotate(-2deg);
+}
+.signTitle {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.2px;
+  margin-bottom: 10px;
+  line-height: 1.1;
+  color: var(--black);
+}
+.qr {
+  width: 96px;
+  height: 96px;
+  display: block;
+  margin: 0 auto;
+}
+.signSub {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 7px;
+  color: var(--gray);
+  margin-top: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(107, 79, 255, 0.5),
+    transparent
+  );
+  top: -44px;
+  pointer-events: none;
+}
+.play .beam {
+  animation: beam 1.3s ease-in-out 1 both;
+}
+@keyframes beam {
+  0% {
+    top: -44px;
+  }
+  55% {
+    top: calc(100% - 10px);
+  }
+  100% {
+    top: 110%;
+  }
+}
+.link {
+  width: 56px;
+  position: relative;
+  height: 2px;
+  border-top: 2px dashed rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+  margin: 0 4px;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  background: var(--lime);
+  position: absolute;
+  top: -6px;
+  left: -4px;
+  opacity: 0;
+}
+.play .dot {
+  animation: travel 0.8s ease 1.2s 1 both;
+}
+@keyframes travel {
+  0% {
+    left: -4px;
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 5px);
+    opacity: 0;
+  }
+}
+.phone {
+  width: 172px;
+  background: #0a0a14;
+  border: 2.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 9px;
+  flex-shrink: 0;
+  transform: rotate(2deg);
+}
+.phoneScreen {
+  background: #0d0d1e;
+  padding: 11px 10px 13px;
+  border-radius: 11px;
+  min-height: 218px;
+}
+.block {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.play .block {
+  animation: bootIn 0.4s var(--ease) forwards;
+}
+.play .b1 {
+  animation-delay: 1.95s;
+}
+.play .b2 {
+  animation-delay: 2.15s;
+}
+.play .b3 {
+  animation-delay: 2.4s;
+}
+.play .b4 {
+  animation-delay: 2.65s;
+}
+@keyframes bootIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #e0e8ff;
+  margin-bottom: 2px;
+}
+.sub {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 8px;
+  color: #4a5a8a;
+  margin-bottom: 9px;
+}
+.queue {
+  background: #141428;
+  padding: 9px;
+  margin-bottom: 7px;
+}
+.qLabel {
+  font-size: 7px;
+  font-family: var(--font-dm-mono), monospace;
+  color: #4a90ff;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.qNum {
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+.qWait {
+  font-size: 8px;
+  color: #4a90ff;
+  margin-top: 1px;
+}
+.feat {
+  padding: 8px;
+  font-size: 8px;
+  font-weight: 600;
+  text-align: center;
+  background: #1a1a3e;
+  color: #4a90ff;
+  border: 1px solid rgba(74, 144, 255, 0.3);
+  margin-bottom: 7px;
+}
+.loy {
+  padding: 7px;
+  font-size: 8px;
+  font-weight: 600;
+  text-align: center;
+  background: rgba(205, 255, 46, 0.12);
+  color: var(--lime);
+}
+.floatSq {
+  position: absolute;
+  z-index: 5;
+  width: 28px;
+  height: 28px;
+  background: var(--lime);
+  bottom: 10%;
+  left: 5%;
+}
+
+@media (max-width: 760px) {
+  .scene {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .link {
+    width: 2px;
+    height: 42px;
+    border-top: none;
+    border-left: 2px dashed rgba(255, 255, 255, 0.4);
+    margin: 0;
+  }
+  .dot {
+    top: -4px;
+    left: -6px;
+  }
+  .play .dot {
+    animation: travelV 0.8s ease 1.2s 1 both;
+  }
+}
+@keyframes travelV {
+  0% {
+    top: -4px;
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 5px);
+    opacity: 0;
+  }
+}

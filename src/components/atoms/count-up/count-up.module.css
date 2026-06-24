@@ -1,0 +1,4 @@
+/* Tabular figures keep the number's width steady while it ticks. */
+.count {
+  font-variant-numeric: tabular-nums;
+}

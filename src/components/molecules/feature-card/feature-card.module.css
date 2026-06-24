@@ -1,0 +1,153 @@
+/* Bento tile — color fill, clipped corner, watermark index, hover lift. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 252px;
+  padding: var(--space-7);
+  clip-path: var(--clip-path-xl);
+  overflow: hidden;
+  transition: transform var(--dur-standard) var(--ease);
+}
+
+.card::after {
+  content: attr(data-idx);
+  position: absolute;
+  right: 14px;
+  bottom: -22px;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 84px;
+  font-weight: 700;
+  letter-spacing: -4px;
+  line-height: 1;
+  opacity: 0.12;
+  pointer-events: none;
+  transition:
+    transform var(--dur-standard) var(--ease),
+    opacity var(--dur-standard) var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+.card:hover::after {
+  transform: translateY(-12px);
+  opacity: 0.22;
+}
+
+.body {
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.desc {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  margin-top: var(--space-2-5);
+  opacity: 0.85;
+}
+
+.demo {
+  margin: var(--space-3-5) 0 var(--space-1-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 110px;
+}
+
+.tag {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* ---- spans on the 6-col rail ---- */
+.span2 {
+  grid-column: span 2;
+}
+.span3 {
+  grid-column: span 3;
+}
+.span6 {
+  grid-column: span 6;
+}
+
+/* ---- the wide row card (F6) ---- */
+.row {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-7);
+  flex-wrap: wrap;
+  min-height: 0;
+}
+.row .body {
+  flex: 1;
+  min-width: 220px;
+}
+.row .demo {
+  flex-shrink: 0;
+  min-height: 0;
+  margin: 0;
+}
+.row .tag {
+  width: 100%;
+}
+
+/* ---- color fills ---- */
+.lime {
+  background: var(--lime);
+  color: var(--black);
+}
+.blue {
+  background: var(--blue);
+  color: var(--white);
+}
+.purple {
+  background: var(--purple);
+  color: var(--white);
+}
+.orange {
+  background: var(--orange);
+  color: var(--white);
+}
+.dark {
+  background: var(--black);
+  color: var(--white);
+}
+.off {
+  background: var(--off);
+  color: var(--black);
+  border: var(--border-weight) solid var(--black);
+}
+
+@media (max-width: 980px) {
+  .span2,
+  .span3 {
+    grid-column: span 1;
+  }
+  .span6 {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .span2,
+  .span3,
+  .span6 {
+    grid-column: auto;
+  }
+}

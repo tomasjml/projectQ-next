@@ -1,0 +1,39 @@
+/* Vertical color flip — vermilion "front" rolls up, lime "back" rolls in. */
+.flip {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  vertical-align: bottom;
+  cursor: pointer;
+  user-select: none;
+  line-height: inherit;
+}
+
+.face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-5);
+  clip-path: var(--clip-path-lg);
+  transition: transform var(--dur-standard) var(--ease);
+}
+
+.front {
+  background: var(--orange);
+  color: var(--white);
+}
+
+.back {
+  position: absolute;
+  inset: 0;
+  background: var(--lime);
+  color: var(--black);
+  transform: translateY(105%);
+}
+
+.flip.stay .front {
+  transform: translateY(-105%);
+}
+.flip.stay .back {
+  transform: translateY(0);
+}

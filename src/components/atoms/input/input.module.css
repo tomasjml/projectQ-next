@@ -6,14 +6,7 @@
   width: 100%;
   padding: 0 var(--space-3-5);
   border: var(--border-weight) solid var(--black);
-  border-radius: var(--radius);
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--clip-lg)) 0,
-    100% var(--clip-lg),
-    100% 100%,
-    0 100%
-  );
+  clip-path: var(--clip-path-lg);
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-dm-mono), monospace;

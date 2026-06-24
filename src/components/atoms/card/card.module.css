@@ -4,14 +4,7 @@
   display: flex;
   flex-direction: column;
   border: var(--border-weight) solid var(--black);
-  border-radius: var(--radius);
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--clip-xl)) 0,
-    100% var(--clip-xl),
-    100% 100%,
-    0 100%
-  );
+  clip-path: var(--clip-path-xl);
   background-color: var(--color-card);
   color: var(--color-card-foreground);
 }

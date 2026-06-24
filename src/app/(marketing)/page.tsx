@@ -1,68 +1,79 @@
-import Link from "next/link";
+import type { Metadata } from "next";
 
-import { Badge } from "@/components/atoms/badge";
-import { Button } from "@/components/atoms/button";
+import { Marquee } from "@/components/atoms/marquee";
+import { ScrollProgress } from "@/components/atoms/scroll-progress";
+import { Tear } from "@/components/atoms/tear";
+import { SiteFooter } from "@/components/organisms/site-footer";
+import { SiteHeader } from "@/components/organisms/site-header";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/atoms/card";
-import { Separator } from "@/components/atoms/separator";
-import { APP_BADGE, APP_DESCRIPTION, APP_NAME } from "@/lib/constants";
-import { routes } from "@/lib/routes";
+  BrandSection,
+  BuilderPanel,
+  CostSection,
+  CtaSection,
+  FaqSection,
+  FeaturesSection,
+  HeroSection,
+  PosterWall,
+  PricingSection,
+  QrPanel,
+} from "./_sections";
 import styles from "./page.module.css";
 
-const pillars = [
-  {
-    title: "Secure server spine",
-    body: "Server Components by default, a Data Access Layer, and server-only secrets.",
-  },
-  {
-    title: "Typed end to end",
-    body: "TypeScript strict mode, Zod validation, and validated environment variables.",
-  },
-  {
-    title: "Production ready",
-    body: "Docker standalone output, observability, testing, and CI wired in.",
-  },
+export const metadata: Metadata = {
+  title: "Qeep — Keep Every Customer",
+  description:
+    "Turn the wait into the reason customers stay. Qeep builds you a branded, no-download web app with live queue status, games, menu, and rewards — live in 48 hours.",
+};
+
+const NAV_LINKS = [
+  { label: "How", href: "#how" },
+  { label: "Templates", href: "#brand" },
+  { label: "Features", href: "#features" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "FAQ", href: "#faq" },
+];
+
+const ANNOUNCEMENTS = [
+  "Early access is live",
+  "We set it all up",
+  "Live in 48 hours",
+  "Zero app downloads",
+  "Scan · Engage · Stay",
 ];
 
 export default function MarketingHomePage() {
   return (
-    <main className={styles.main}>
-      <section className={styles.hero}>
-        <Badge variant="secondary" className={styles.badge}>
-          {APP_BADGE}
-        </Badge>
-        <h1 className={styles.title}>{APP_NAME}</h1>
-        <p className={styles.subtitle}>{APP_DESCRIPTION}</p>
-        <div className={styles.actions}>
-          <Button asChild>
-            <Link href={routes.dashboard}>Open dashboard</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href={routes.login}>Sign in</Link>
-          </Button>
-        </div>
-      </section>
+    <>
+      <ScrollProgress />
+      <SiteHeader links={NAV_LINKS} ctaHref="#cta" />
 
-      <Separator />
+      <main className={styles.main}>
+        <HeroSection />
 
-      <section className={styles.grid}>
-        {pillars.map((pillar) => (
-          <Card key={pillar.title}>
-            <CardHeader>
-              <CardTitle>{pillar.title}</CardTitle>
-              <CardDescription>{pillar.body}</CardDescription>
-            </CardHeader>
-            <CardContent className={styles.cardBody}>
-              Read the docs in <code>docs/</code>.
-            </CardContent>
-          </Card>
-        ))}
-      </section>
-    </main>
+        <Marquee items={ANNOUNCEMENTS} />
+
+        <CostSection />
+
+        <BuilderPanel />
+        <Tear tone="paper" />
+        <QrPanel />
+        <Tear tone="dark" />
+
+        <BrandSection />
+        <Tear tone="dark" />
+
+        <FeaturesSection />
+        <PosterWall />
+
+        <PricingSection />
+        <FaqSection />
+        <CtaSection />
+      </main>
+
+      <SiteFooter
+        note="© 2026 Qeep — Keep every customer."
+        link={{ label: "Keep every customer ↗", href: "#cta" }}
+      />
+    </>
   );
 }

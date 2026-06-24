@@ -1,0 +1,173 @@
+.shell {
+  width: 100%;
+  max-width: 470px;
+  background: var(--lime);
+  border: var(--border-weight) solid var(--black);
+  clip-path: var(--clip-path-2xl);
+  padding: var(--space-6);
+}
+.hint {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(10, 10, 10, 0.55);
+  margin-bottom: var(--space-3-5);
+}
+.builder {
+  display: flex;
+  gap: var(--space-4);
+  align-items: stretch;
+}
+.toggles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+  justify-content: center;
+}
+.bt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  padding: 11px 12px;
+  background: var(--white);
+  border: var(--border-weight) solid var(--black);
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s;
+  clip-path: var(--clip-path-sm);
+  color: var(--black);
+}
+.sw {
+  width: 30px;
+  height: 16px;
+  border: var(--border-weight) solid var(--black);
+  position: relative;
+  flex-shrink: 0;
+  background: var(--off);
+  transition: background 0.2s;
+}
+.sw::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 11px;
+  height: 11px;
+  background: var(--black);
+  transition: transform 0.25s var(--ease);
+}
+.btOn .sw {
+  background: var(--purple);
+}
+.btOn .sw::after {
+  transform: translateX(13px);
+  background: var(--white);
+}
+
+.phone {
+  width: 168px;
+  background: var(--black);
+  border: 2px solid var(--ink);
+  padding: var(--space-2-5);
+  clip-path: var(--clip-path-md);
+  align-self: center;
+}
+.url {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.4);
+  text-align: center;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: var(--space-2);
+}
+.welcome {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--white);
+  padding: 8px 9px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-bottom: 7px;
+}
+.block {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateX(14px);
+  transition:
+    max-height 0.35s var(--ease),
+    opacity 0.3s,
+    transform 0.35s var(--ease),
+    margin-bottom 0.3s;
+  margin-bottom: 0;
+}
+.blockOn {
+  max-height: 74px;
+  opacity: 1;
+  transform: none;
+  margin-bottom: 7px;
+}
+.blockIn {
+  padding: 8px 9px;
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 9px;
+}
+.queue .blockIn {
+  background: var(--purple);
+  color: var(--white);
+}
+.queueBig {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: var(--font-space-grotesk), sans-serif;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+.game .blockIn {
+  background: var(--orange);
+  color: var(--white);
+  font-weight: 500;
+}
+.menu .blockIn {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  justify-content: space-between;
+}
+.loyalty .blockIn {
+  background: var(--lime);
+  color: var(--black);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.story .blockIn {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.floatSq {
+  position: absolute;
+  z-index: 5;
+  width: 32px;
+  height: 32px;
+  background: var(--orange);
+  top: 8%;
+  right: 6%;
+}
+
+@media (max-width: 760px) {
+  .builder {
+    flex-direction: column;
+  }
+  .phone {
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+  }
+}

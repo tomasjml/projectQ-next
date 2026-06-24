@@ -1,0 +1,125 @@
+.lane {
+  max-width: 1200px;
+  margin: 46px auto 0;
+  position: relative;
+  z-index: 4;
+  height: 62px;
+  border-top: var(--border-weight) dashed rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+  background: var(--black);
+}
+.lane::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-bottom: var(--border-weight) dashed rgba(255, 255, 255, 0.35);
+}
+.label {
+  position: absolute;
+  top: -8px;
+  left: 0;
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  background: var(--black);
+  padding-right: 10px;
+}
+.labelR {
+  left: auto;
+  right: 0;
+  padding: 0 0 0 10px;
+  color: var(--lime);
+}
+.counter {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--lime);
+  color: var(--black);
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 9px 11px;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+/* customer dots (created imperatively) */
+.cust {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  background: var(--off);
+  transition: background 0.25s;
+  will-change: left;
+}
+.served {
+  background: var(--lime);
+  border: var(--border-weight) solid var(--black);
+  animation: servedUp 0.55s ease forwards;
+}
+@keyframes servedUp {
+  to {
+    transform: translateY(-26px);
+    opacity: 0;
+  }
+}
+.leaving {
+  background: var(--orange);
+  animation: wobble 0.45s ease;
+}
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-16deg);
+  }
+  75% {
+    transform: rotate(16deg);
+  }
+}
+.gone {
+  animation: dropOut 0.6s ease forwards;
+}
+@keyframes dropOut {
+  to {
+    transform: translateY(34px) rotate(24deg);
+    opacity: 0;
+  }
+}
+.tag {
+  position: absolute;
+  top: 38px;
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--orange);
+  animation: tagUp 1.3s ease forwards;
+  white-space: nowrap;
+  z-index: 3;
+}
+@keyframes tagUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+@media (max-width: 640px) {
+  .labelR {
+    display: none;
+  }
+}

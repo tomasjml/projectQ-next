@@ -132,7 +132,6 @@ export const Corners: Story = {
           key={token}
           style={{
             background: "var(--lime)",
-            border: "1.5px solid var(--black)",
             padding: "20px 24px",
             fontFamily: "var(--font-dm-mono), monospace",
             fontSize: 11,

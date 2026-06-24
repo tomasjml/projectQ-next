@@ -1,0 +1,63 @@
+/* Shared marketing-section helpers (panel text column, section heads, CTAs). */
+
+.panelDesc {
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.7;
+  max-width: 380px;
+  margin-top: var(--space-5);
+}
+.panelDescLight {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.panelTitle {
+  margin-top: var(--space-3-5);
+}
+.panelTitle .ink {
+  color: var(--black);
+}
+
+.panelCta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: none;
+  padding: var(--space-3-5) var(--space-6);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: var(--space-6);
+  clip-path: var(--clip-path-md);
+  transition:
+    background var(--dur-instant) var(--ease),
+    color var(--dur-instant) var(--ease);
+  text-decoration: none;
+}
+.panelCtaInk {
+  background: var(--black);
+  color: var(--white);
+}
+.panelCtaInk:hover {
+  background: var(--orange);
+}
+.panelCtaLime {
+  background: var(--lime);
+  color: var(--black);
+}
+.panelCtaLime:hover {
+  background: var(--white);
+}
+
+/* centered / left section heads */
+.head {
+  max-width: 1200px;
+  margin: 0 auto 50px;
+}
+.headCenter {
+  text-align: center;
+}
+.eyebrowSpace {
+  margin-bottom: var(--space-3-5);
+}

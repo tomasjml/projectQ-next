@@ -2,7 +2,8 @@
  * silhouette, unlike box-shadow) so the card can lift onto a hard offset
  * shadow without the corner cropping it. */
 .holder {
-  display: inline-block;
+  display: block;
+  width: 100%;
   transition: filter var(--dur-standard) var(--ease);
 }
 .holder:hover {
@@ -16,18 +17,12 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  width: 240px;
+  width: 100%;
   padding: var(--space-7) var(--space-6);
-  background: var(--paper);
+  background-color: var(--paper);
   color: var(--ink);
   border: var(--border-weight) solid var(--black);
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--clip-xl)) 0,
-    100% var(--clip-xl),
-    100% 100%,
-    0 100%
-  );
+  clip-path: var(--clip-path-xl);
   transition: transform var(--dur-standard) var(--ease);
 }
 .holder:hover .card {
@@ -35,7 +30,7 @@
 }
 
 .featured .card {
-  background: var(--black);
+  background-color: var(--black);
   color: var(--paper);
 }
 
@@ -60,30 +55,62 @@
   color: var(--gray);
 }
 
+.setup {
+  margin-top: var(--space-1);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--off);
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 0.6875rem;
+  color: var(--gray);
+}
+.featured .setup {
+  color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
 .features {
   list-style: none;
-  margin: var(--space-5) 0;
+  margin: var(--space-2) 0 var(--space-5);
   padding: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
 }
 
 .feature {
   display: flex;
   align-items: baseline;
-  gap: var(--space-2);
+  gap: var(--space-2-5);
+  color: var(--ink);
 }
-.feature::before {
-  content: "→";
-  color: var(--orange);
+.featured .feature {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.mark {
+  flex-shrink: 0;
   font-weight: 700;
+  color: var(--orange);
 }
-/* lime only reads on the dark featured card (per the contrast floor) */
-.featured .feature::before {
+.featured .mark {
   color: var(--lime);
+}
+
+.excluded {
+  color: var(--gray);
+}
+.excluded .mark {
+  color: #d0ccc4;
+  font-weight: 400;
+}
+.featured .excluded {
+  color: rgba(255, 255, 255, 0.4);
+}
+.featured .excluded .mark {
+  color: rgba(255, 255, 255, 0.25);
 }
 
 .cta {

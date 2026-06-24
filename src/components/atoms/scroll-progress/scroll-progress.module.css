@@ -1,0 +1,10 @@
+/* Fixed top progress bar. */
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0;
+  background: var(--orange);
+  z-index: 300;
+}

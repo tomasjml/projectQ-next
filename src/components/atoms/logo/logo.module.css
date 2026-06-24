@@ -1,0 +1,14 @@
+/* Wordmark — height-driven; color comes from the parent via currentColor. */
+.logo {
+  height: 27px;
+  width: auto;
+  display: block;
+}
+
+/* The accent square eases between queue waypoints; the header sets transform. */
+.accent {
+  transition:
+    transform var(--dur-standard) var(--ease),
+    fill var(--dur-instant) var(--ease),
+    opacity var(--dur-instant) var(--ease);
+}

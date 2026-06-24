@@ -9,14 +9,7 @@
   height: 2.5rem;
   padding: 0 var(--space-6);
   border: var(--border-weight) solid transparent;
-  border-radius: var(--radius);
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--clip-md)) 0,
-    100% var(--clip-md),
-    100% 100%,
-    0 100%
-  );
+  clip-path: var(--clip-path-md);
   font-family: var(--font-space-grotesk), sans-serif;
   font-size: 0.8125rem;
   font-weight: 700;
@@ -47,13 +40,7 @@
   height: 2.125rem;
   padding: 0 var(--space-4);
   font-size: 0.75rem;
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--clip-sm)) 0,
-    100% var(--clip-sm),
-    100% 100%,
-    0 100%
-  );
+  clip-path: var(--clip-path-sm);
 }
 .lg {
   height: 3rem;

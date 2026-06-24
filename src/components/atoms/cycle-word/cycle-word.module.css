@@ -1,0 +1,11 @@
+/* Inline word swapper — reserves width so the headline doesn't jump. */
+.cycle {
+  display: inline-block;
+  min-width: 5.2em;
+  text-align: left;
+  transition: opacity var(--dur-instant) var(--ease);
+}
+
+.fading {
+  opacity: 0;
+}

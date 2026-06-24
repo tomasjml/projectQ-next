@@ -4,6 +4,9 @@
  */
 export * from "./email-capture";
 export * from "./faq";
+export * from "./feature-card";
 export * from "./field";
 export * from "./pricing-card";
+export * from "./stat-card";
+export * from "./tabs";
 export * from "./ticket";

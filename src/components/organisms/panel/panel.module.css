@@ -1,0 +1,49 @@
+.panel {
+  padding: 90px 4%;
+  position: relative;
+  overflow: hidden;
+}
+
+.light {
+  background: var(--paper);
+}
+.dark {
+  background: var(--black);
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.flip .visual {
+  order: 2;
+}
+.flip .text {
+  order: 1;
+}
+
+.visual {
+  position: relative;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .flip .visual {
+    order: 0;
+  }
+  .flip .text {
+    order: 1;
+  }
+}

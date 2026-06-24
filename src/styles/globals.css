@@ -43,6 +43,44 @@
   --clip-xl: 16px; /* feature cards                   */
   --clip-2xl: 20px; /* large shells / visuals          */
 
+  /* Clip-path shorthands — use these in components instead of inlining the
+     polygon. Every clipped surface must also set background-size to match. */
+  --clip-path-sm: polygon(
+    0 0,
+    calc(100% - var(--clip-sm)) 0,
+    100% var(--clip-sm),
+    100% 100%,
+    0 100%
+  );
+  --clip-path-md: polygon(
+    0 0,
+    calc(100% - var(--clip-md)) 0,
+    100% var(--clip-md),
+    100% 100%,
+    0 100%
+  );
+  --clip-path-lg: polygon(
+    0 0,
+    calc(100% - var(--clip-lg)) 0,
+    100% var(--clip-lg),
+    100% 100%,
+    0 100%
+  );
+  --clip-path-xl: polygon(
+    0 0,
+    calc(100% - var(--clip-xl)) 0,
+    100% var(--clip-xl),
+    100% 100%,
+    0 100%
+  );
+  --clip-path-2xl: polygon(
+    0 0,
+    calc(100% - var(--clip-2xl)) 0,
+    100% var(--clip-2xl),
+    100% 100%,
+    0 100%
+  );
+
   /* Spacing scale (2px-grid; names track Tailwind's rem steps). Use these
      for padding / gap / margin instead of hand-typed rem literals. */
   --space-0-5: 0.125rem; /* 2px  */
@@ -60,6 +98,22 @@
   --space-9: 2.25rem; /* 36px */
   --space-10: 2.5rem; /* 40px */
   --space-16: 4rem; /* 64px — page-shell vertical padding */
+
+  /* Fold — shades the kept side of the clipped corner so the cut reads as a
+     folded ticket-stub flap (dog-ear). Flat, per the Qeep aesthetic (no blur).
+     Technique: a flat shade triangle filling the kept half of the corner, the
+     all-browser clip-path approach (cf. Kitty Giraudel / CSS-Tricks corner-fold
+     write-ups). Paint it as a corner tile sized to the surface's clip:
+       background-image: var(--fold-flap);
+       background: top right / var(--clip-md) var(--clip-md) no-repeat;
+     clip-path trims the tile so the flap sits flush in the cut. Override
+     --fold-shade on dark/inverted surfaces so the flap stays visible. */
+  --fold-shade: rgba(10, 10, 10, 0.16);
+  --fold-flap: linear-gradient(
+    to top right,
+    var(--fold-shade) 0 50%,
+    transparent 50%
+  );
 
   /* Hard offset shadows (no blur — depth is offset + clip only). */
   --shadow-hard: 5px 5px 0 var(--black);
@@ -137,6 +191,9 @@
   --shadow-hard: 5px 5px 0 rgba(255, 255, 255, 0.28);
   --shadow-hard-sm: 3px 3px 0 rgba(255, 255, 255, 0.28);
   --shadow-hard-lg: 8px 8px 0 rgba(255, 255, 255, 0.28);
+
+  /* Light flap on dark poster surfaces */
+  --fold-shade: rgba(242, 240, 234, 0.16);
 }
 
 /* ---- Reset ---------------------------------------------------------------- */
@@ -207,4 +264,14 @@ a {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ---- System utilities ----------------------------------------------------- */
+/* Graph-paper backdrop used by the light marketing sections. The grid color
+ * inverts automatically inside `.dark` posters via the remapped --grid token. */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
 }
